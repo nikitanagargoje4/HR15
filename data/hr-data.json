@@ -1945,6 +1945,17 @@
       "relatedUserId": 1,
       "id": 94,
       "createdAt": "2025-09-03T09:08:59.421Z"
+    },
+    {
+      "userId": 1,
+      "type": "login",
+      "title": "Successful Login",
+      "message": "You have successfully logged in at 9/3/2025",
+      "isRead": false,
+      "id": 95,
+      "createdAt": "2025-09-03T09:15:46.692Z",
+      "relatedUserId": null,
+      "relatedLeaveId": null
     }
   ],
   "currentUserId": 17,
@@ -1952,5 +1963,5 @@
   "currentAttendanceId": 16,
   "currentLeaveRequestId": 21,
   "currentHolidayId": 63,
-  "currentNotificationId": 95
+  "currentNotificationId": 96
 }
