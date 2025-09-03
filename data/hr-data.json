@@ -541,14 +541,385 @@
       "id": 19,
       "approvedById": null,
       "createdAt": "2025-09-03T05:28:48.521Z"
+    },
+    {
+      "userId": 1,
+      "type": "halfday",
+      "startDate": "2025-09-03T18:30:00.000Z",
+      "endDate": "2025-09-03T18:30:00.000Z",
+      "reason": "test",
+      "status": "approved",
+      "id": 20,
+      "approvedById": 1,
+      "createdAt": "2025-09-03T09:08:48.648Z"
     }
   ],
   "holidayRecords": [
+    {
+      "id": 3,
+      "name": "New Year's Day",
+      "date": "2025-01-01T00:00:00.000Z",
+      "description": "Beginning of the Gregorian calendar year"
+    },
+    {
+      "id": 4,
+      "name": "Republic Day",
+      "date": "2025-01-26T00:00:00.000Z",
+      "description": "Commemorates the adoption of the Constitution of India"
+    },
+    {
+      "id": 5,
+      "name": "Maha Shivratri",
+      "date": "2025-02-26T00:00:00.000Z",
+      "description": "Hindu festival dedicated to Lord Shiva"
+    },
+    {
+      "id": 6,
+      "name": "Holi",
+      "date": "2025-03-14T00:00:00.000Z",
+      "description": "Festival of Colors"
+    },
+    {
+      "id": 11,
+      "name": "Eid al-Fitr",
+      "date": "2025-03-31T00:00:00.000Z",
+      "description": "Islamic festival marking the end of Ramadan"
+    },
+    {
+      "id": 8,
+      "name": "Ram Navami",
+      "date": "2025-04-06T00:00:00.000Z",
+      "description": "Hindu festival celebrating the birth of Lord Rama"
+    },
+    {
+      "id": 9,
+      "name": "Mahavir Jayanti",
+      "date": "2025-04-10T00:00:00.000Z",
+      "description": "Jain festival celebrating the birth of Lord Mahavira"
+    },
+    {
+      "id": 7,
+      "name": "Good Friday",
+      "date": "2025-04-18T00:00:00.000Z",
+      "description": "Christian observance of the crucifixion of Jesus Christ"
+    },
+    {
+      "id": 10,
+      "name": "Buddha Purnima",
+      "date": "2025-05-12T00:00:00.000Z",
+      "description": "Celebrates the birth, enlightenment, and death of Buddha"
+    },
+    {
+      "id": 13,
+      "name": "Raksha Bandhan",
+      "date": "2025-08-09T00:00:00.000Z",
+      "description": "Hindu festival celebrating the bond between brothers and sisters"
+    },
+    {
+      "id": 12,
+      "name": "Independence Day",
+      "date": "2025-08-15T00:00:00.000Z",
+      "description": "Commemorates India's independence from British rule"
+    },
+    {
+      "id": 14,
+      "name": "Janmashtami",
+      "date": "2025-08-16T00:00:00.000Z",
+      "description": "Hindu festival celebrating the birth of Lord Krishna"
+    },
+    {
+      "id": 15,
+      "name": "Ganesh Chaturthi",
+      "date": "2025-08-27T00:00:00.000Z",
+      "description": "Hindu festival honoring Lord Ganesha"
+    },
     {
       "name": "Testing",
       "date": "2025-09-24T18:30:00.000Z",
       "description": "Testing",
       "id": 2
+    },
+    {
+      "id": 16,
+      "name": "Gandhi Jayanti",
+      "date": "2025-10-02T00:00:00.000Z",
+      "description": "Birthday of Mahatma Gandhi"
+    },
+    {
+      "id": 17,
+      "name": "Dussehra",
+      "date": "2025-10-02T00:00:00.000Z",
+      "description": "Hindu festival celebrating the victory of good over evil"
+    },
+    {
+      "id": 18,
+      "name": "Karva Chauth",
+      "date": "2025-10-20T00:00:00.000Z",
+      "description": "Hindu festival of marital love and devotion"
+    },
+    {
+      "id": 19,
+      "name": "Diwali",
+      "date": "2025-10-20T00:00:00.000Z",
+      "description": "Festival of Lights"
+    },
+    {
+      "id": 20,
+      "name": "Bhai Dooj",
+      "date": "2025-11-03T00:00:00.000Z",
+      "description": "Hindu festival celebrating the bond between brothers and sisters"
+    },
+    {
+      "id": 21,
+      "name": "Guru Nanak Jayanti",
+      "date": "2025-11-15T00:00:00.000Z",
+      "description": "Birthday of Guru Nanak, founder of Sikhism"
+    },
+    {
+      "id": 22,
+      "name": "Christmas Day",
+      "date": "2025-12-25T00:00:00.000Z",
+      "description": "Christian festival celebrating the birth of Jesus Christ"
+    },
+    {
+      "id": 23,
+      "name": "New Year's Day",
+      "date": "2026-01-01T00:00:00.000Z",
+      "description": "Beginning of the Gregorian calendar year"
+    },
+    {
+      "id": 24,
+      "name": "Republic Day",
+      "date": "2026-01-26T00:00:00.000Z",
+      "description": "Commemorates the adoption of the Constitution of India"
+    },
+    {
+      "id": 25,
+      "name": "Maha Shivratri",
+      "date": "2026-02-17T00:00:00.000Z",
+      "description": "Hindu festival dedicated to Lord Shiva"
+    },
+    {
+      "id": 26,
+      "name": "Holi",
+      "date": "2026-03-03T00:00:00.000Z",
+      "description": "Festival of Colors"
+    },
+    {
+      "id": 31,
+      "name": "Eid al-Fitr",
+      "date": "2026-03-20T00:00:00.000Z",
+      "description": "Islamic festival marking the end of Ramadan"
+    },
+    {
+      "id": 28,
+      "name": "Ram Navami",
+      "date": "2026-03-25T00:00:00.000Z",
+      "description": "Hindu festival celebrating the birth of Lord Rama"
+    },
+    {
+      "id": 29,
+      "name": "Mahavir Jayanti",
+      "date": "2026-03-29T00:00:00.000Z",
+      "description": "Jain festival celebrating the birth of Lord Mahavira"
+    },
+    {
+      "id": 27,
+      "name": "Good Friday",
+      "date": "2026-04-03T00:00:00.000Z",
+      "description": "Christian observance of the crucifixion of Jesus Christ"
+    },
+    {
+      "id": 30,
+      "name": "Buddha Purnima",
+      "date": "2026-05-01T00:00:00.000Z",
+      "description": "Celebrates the birth, enlightenment, and death of Buddha"
+    },
+    {
+      "id": 33,
+      "name": "Raksha Bandhan",
+      "date": "2026-07-29T00:00:00.000Z",
+      "description": "Hindu festival celebrating the bond between brothers and sisters"
+    },
+    {
+      "id": 34,
+      "name": "Janmashtami",
+      "date": "2026-08-05T00:00:00.000Z",
+      "description": "Hindu festival celebrating the birth of Lord Krishna"
+    },
+    {
+      "id": 32,
+      "name": "Independence Day",
+      "date": "2026-08-15T00:00:00.000Z",
+      "description": "Commemorates India's independence from British rule"
+    },
+    {
+      "id": 35,
+      "name": "Ganesh Chaturthi",
+      "date": "2026-08-17T00:00:00.000Z",
+      "description": "Hindu festival honoring Lord Ganesha"
+    },
+    {
+      "id": 37,
+      "name": "Dussehra",
+      "date": "2026-09-21T00:00:00.000Z",
+      "description": "Hindu festival celebrating the victory of good over evil"
+    },
+    {
+      "id": 36,
+      "name": "Gandhi Jayanti",
+      "date": "2026-10-02T00:00:00.000Z",
+      "description": "Birthday of Mahatma Gandhi"
+    },
+    {
+      "id": 38,
+      "name": "Karva Chauth",
+      "date": "2026-10-09T00:00:00.000Z",
+      "description": "Hindu festival of marital love and devotion"
+    },
+    {
+      "id": 41,
+      "name": "Guru Nanak Jayanti",
+      "date": "2026-11-04T00:00:00.000Z",
+      "description": "Birthday of Guru Nanak, founder of Sikhism"
+    },
+    {
+      "id": 39,
+      "name": "Diwali",
+      "date": "2026-11-08T00:00:00.000Z",
+      "description": "Festival of Lights"
+    },
+    {
+      "id": 40,
+      "name": "Bhai Dooj",
+      "date": "2026-11-10T00:00:00.000Z",
+      "description": "Hindu festival celebrating the bond between brothers and sisters"
+    },
+    {
+      "id": 42,
+      "name": "Christmas Day",
+      "date": "2026-12-25T00:00:00.000Z",
+      "description": "Christian festival celebrating the birth of Jesus Christ"
+    },
+    {
+      "id": 43,
+      "name": "New Year's Day",
+      "date": "2027-01-01T00:00:00.000Z",
+      "description": "Beginning of the Gregorian calendar year"
+    },
+    {
+      "id": 44,
+      "name": "Republic Day",
+      "date": "2027-01-26T00:00:00.000Z",
+      "description": "Commemorates the adoption of the Constitution of India"
+    },
+    {
+      "id": 45,
+      "name": "Maha Shivratri",
+      "date": "2027-03-07T00:00:00.000Z",
+      "description": "Hindu festival dedicated to Lord Shiva"
+    },
+    {
+      "id": 51,
+      "name": "Eid al-Fitr",
+      "date": "2027-03-09T00:00:00.000Z",
+      "description": "Islamic festival marking the end of Ramadan"
+    },
+    {
+      "id": 46,
+      "name": "Holi",
+      "date": "2027-03-22T00:00:00.000Z",
+      "description": "Festival of Colors"
+    },
+    {
+      "id": 47,
+      "name": "Good Friday",
+      "date": "2027-03-26T00:00:00.000Z",
+      "description": "Christian observance of the crucifixion of Jesus Christ"
+    },
+    {
+      "id": 48,
+      "name": "Ram Navami",
+      "date": "2027-04-13T00:00:00.000Z",
+      "description": "Hindu festival celebrating the birth of Lord Rama"
+    },
+    {
+      "id": 49,
+      "name": "Mahavir Jayanti",
+      "date": "2027-04-17T00:00:00.000Z",
+      "description": "Jain festival celebrating the birth of Lord Mahavira"
+    },
+    {
+      "id": 50,
+      "name": "Buddha Purnima",
+      "date": "2027-05-20T00:00:00.000Z",
+      "description": "Celebrates the birth, enlightenment, and death of Buddha"
+    },
+    {
+      "id": 52,
+      "name": "Independence Day",
+      "date": "2027-08-15T00:00:00.000Z",
+      "description": "Commemorates India's independence from British rule"
+    },
+    {
+      "id": 53,
+      "name": "Raksha Bandhan",
+      "date": "2027-08-17T00:00:00.000Z",
+      "description": "Hindu festival celebrating the bond between brothers and sisters"
+    },
+    {
+      "id": 54,
+      "name": "Janmashtami",
+      "date": "2027-08-24T00:00:00.000Z",
+      "description": "Hindu festival celebrating the birth of Lord Krishna"
+    },
+    {
+      "id": 55,
+      "name": "Ganesh Chaturthi",
+      "date": "2027-09-06T00:00:00.000Z",
+      "description": "Hindu festival honoring Lord Ganesha"
+    },
+    {
+      "id": 56,
+      "name": "Gandhi Jayanti",
+      "date": "2027-10-02T00:00:00.000Z",
+      "description": "Birthday of Mahatma Gandhi"
+    },
+    {
+      "id": 57,
+      "name": "Dussehra",
+      "date": "2027-10-11T00:00:00.000Z",
+      "description": "Hindu festival celebrating the victory of good over evil"
+    },
+    {
+      "id": 58,
+      "name": "Karva Chauth",
+      "date": "2027-10-27T00:00:00.000Z",
+      "description": "Hindu festival of marital love and devotion"
+    },
+    {
+      "id": 59,
+      "name": "Diwali",
+      "date": "2027-10-29T00:00:00.000Z",
+      "description": "Festival of Lights"
+    },
+    {
+      "id": 60,
+      "name": "Bhai Dooj",
+      "date": "2027-10-31T00:00:00.000Z",
+      "description": "Hindu festival celebrating the bond between brothers and sisters"
+    },
+    {
+      "id": 61,
+      "name": "Guru Nanak Jayanti",
+      "date": "2027-11-24T00:00:00.000Z",
+      "description": "Birthday of Guru Nanak, founder of Sikhism"
+    },
+    {
+      "id": 62,
+      "name": "Christmas Day",
+      "date": "2027-12-25T00:00:00.000Z",
+      "description": "Christian festival celebrating the birth of Jesus Christ"
     }
   ],
   "notifications": [
@@ -1519,12 +1890,67 @@
       "createdAt": "2025-09-03T08:59:11.487Z",
       "relatedUserId": null,
       "relatedLeaveId": null
+    },
+    {
+      "userId": 1,
+      "type": "login",
+      "title": "Successful Login",
+      "message": "You have successfully logged in at 9/3/2025",
+      "isRead": false,
+      "id": 90,
+      "createdAt": "2025-09-03T09:07:51.133Z",
+      "relatedUserId": null,
+      "relatedLeaveId": null
+    },
+    {
+      "userId": 1,
+      "type": "leave_request",
+      "title": "Leave Request Submitted",
+      "message": "Your leave request from 9/3/2025 to 9/3/2025 has been submitted and is pending approval.",
+      "isRead": false,
+      "relatedLeaveId": 20,
+      "id": 91,
+      "createdAt": "2025-09-03T09:08:48.659Z",
+      "relatedUserId": null
+    },
+    {
+      "userId": 1,
+      "type": "leave_request",
+      "title": "New Leave Request",
+      "message": "Admin User has submitted a leave request from 9/3/2025 to 9/3/2025 for halfday leave.",
+      "isRead": false,
+      "relatedLeaveId": 20,
+      "relatedUserId": 1,
+      "id": 92,
+      "createdAt": "2025-09-03T09:08:48.690Z"
+    },
+    {
+      "userId": 2,
+      "type": "leave_request",
+      "title": "New Leave Request",
+      "message": "Admin User has submitted a leave request from 9/3/2025 to 9/3/2025 for halfday leave.",
+      "isRead": false,
+      "relatedLeaveId": 20,
+      "relatedUserId": 1,
+      "id": 93,
+      "createdAt": "2025-09-03T09:08:48.700Z"
+    },
+    {
+      "userId": 1,
+      "type": "leave_approved",
+      "title": "Leave Request Approved",
+      "message": "Your leave request from 9/3/2025 to 9/3/2025 has been approved.",
+      "isRead": false,
+      "relatedLeaveId": 20,
+      "relatedUserId": 1,
+      "id": 94,
+      "createdAt": "2025-09-03T09:08:59.421Z"
     }
   ],
   "currentUserId": 17,
   "currentDepartmentId": 9,
   "currentAttendanceId": 16,
-  "currentLeaveRequestId": 20,
-  "currentHolidayId": 3,
-  "currentNotificationId": 90
+  "currentLeaveRequestId": 21,
+  "currentHolidayId": 63,
+  "currentNotificationId": 95
 }
