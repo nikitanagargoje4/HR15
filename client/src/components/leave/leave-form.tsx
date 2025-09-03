@@ -35,7 +35,7 @@ export function LeaveForm({ leaveRequest, onSuccess }: LeaveFormProps) {
   
   // Create form schema with proper Zod enum
   const formSchema = z.object({
-    type: z.enum(['annual', 'sick', 'personal', 'unpaid', 'other'], {
+    type: z.enum(['annual', 'sick', 'personal', 'halfday', 'unpaid', 'other'], {
       required_error: "Leave type is required",
     }),
     startDate: z.date({
@@ -156,6 +156,7 @@ export function LeaveForm({ leaveRequest, onSuccess }: LeaveFormProps) {
                   <SelectItem value="annual">Annual Leave</SelectItem>
                   <SelectItem value="sick">Sick Leave</SelectItem>
                   <SelectItem value="personal">Personal Leave</SelectItem>
+                  <SelectItem value="halfday">Half Day Leave</SelectItem>
                   <SelectItem value="unpaid">Unpaid Leave</SelectItem>
                   <SelectItem value="other">Other</SelectItem>
                 </SelectContent>

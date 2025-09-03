@@ -323,6 +323,7 @@ export default function LeavePage() {
     const annual = 20; // Annual leave allowance
     const sick = 10; // Sick leave allowance
     const personal = 5; // Personal leave allowance
+    const halfday = 12; // Half day leave allowance (in half-day units)
     
     const used = myLeaveRequests
       .filter(request => request.status === "approved" && request.type === type)
@@ -330,11 +331,15 @@ export default function LeavePage() {
         const start = new Date(request.startDate);
         const end = new Date(request.endDate);
         
-        // Calculate business days only
-        const allDays = eachDayOfInterval({ start, end });
-        const businessDays = allDays.filter(day => !isWeekend(day));
-        
-        return total + businessDays.length;
+        if (type === "halfday") {
+          // For half-day leave, count in half-day units
+          return total + 1; // Each request counts as 1 half-day
+        } else {
+          // Calculate business days only for full-day leaves
+          const allDays = eachDayOfInterval({ start, end });
+          const businessDays = allDays.filter(day => !isWeekend(day));
+          return total + businessDays.length;
+        }
       }, 0);
     
     switch (type) {
@@ -344,6 +349,8 @@ export default function LeavePage() {
         return { total: sick, used, remaining: sick - used };
       case "personal":
         return { total: personal, used, remaining: personal - used };
+      case "halfday":
+        return { total: halfday, used, remaining: halfday - used };
       default:
         return { total: 0, used: 0, remaining: 0 };
     }
@@ -390,7 +397,7 @@ export default function LeavePage() {
           
           <TabsContent value="my-requests" className="space-y-6">
             {/* Leave balances */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
               <Card>
                 <CardHeader className="pb-2">
                   <CardTitle className="text-lg">Annual Leave</CardTitle>
@@ -457,6 +464,30 @@ export default function LeavePage() {
                       className="bg-purple-500 h-2 rounded-full" 
                       style={{ 
                         width: `${(calculateLeaveBalance("personal").used / calculateLeaveBalance("personal").total) * 100}%` 
+                      }}
+                    ></div>
+                  </div>
+                </CardContent>
+              </Card>
+              
+              <Card>
+                <CardHeader className="pb-2">
+                  <CardTitle className="text-lg">Half Day Leave</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="flex items-center justify-between">
+                    <div className="text-3xl font-bold text-orange-600">
+                      {calculateLeaveBalance("halfday").remaining}
+                    </div>
+                    <div className="text-sm text-slate-500">
+                      of {calculateLeaveBalance("halfday").total} half-days remaining
+                    </div>
+                  </div>
+                  <div className="mt-4 w-full bg-slate-100 rounded-full h-2">
+                    <div 
+                      className="bg-orange-500 h-2 rounded-full" 
+                      style={{ 
+                        width: `${(calculateLeaveBalance("halfday").used / calculateLeaveBalance("halfday").total) * 100}%` 
                       }}
                     ></div>
                   </div>

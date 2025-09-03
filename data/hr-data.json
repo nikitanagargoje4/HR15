@@ -444,17 +444,6 @@
       "createdAt": "2025-08-28T06:55:54.430Z"
     },
     {
-      "userId": 1,
-      "type": "annual",
-      "startDate": "2025-08-28T18:30:00.000Z",
-      "endDate": "2025-09-01T18:30:00.000Z",
-      "reason": "test10",
-      "status": "pending",
-      "id": 10,
-      "approvedById": null,
-      "createdAt": "2025-08-28T08:32:17.125Z"
-    },
-    {
       "userId": 8,
       "type": "personal",
       "startDate": "2025-08-28T08:37:46.758Z",
@@ -1497,6 +1486,28 @@
       "createdAt": "2025-09-03T08:40:18.765Z",
       "relatedUserId": null,
       "relatedLeaveId": null
+    },
+    {
+      "userId": 1,
+      "type": "login",
+      "title": "Successful Login",
+      "message": "You have successfully logged in at 9/3/2025",
+      "isRead": false,
+      "id": 87,
+      "createdAt": "2025-09-03T08:50:36.228Z",
+      "relatedUserId": null,
+      "relatedLeaveId": null
+    },
+    {
+      "userId": 1,
+      "type": "leave_request",
+      "title": "Leave Request Canceled",
+      "message": "Your leave request from 8/28/2025 to 9/1/2025 has been canceled.",
+      "isRead": false,
+      "relatedLeaveId": 10,
+      "id": 88,
+      "createdAt": "2025-09-03T08:51:16.558Z",
+      "relatedUserId": null
     }
   ],
   "currentUserId": 17,
@@ -1504,5 +1515,5 @@
   "currentAttendanceId": 16,
   "currentLeaveRequestId": 20,
   "currentHolidayId": 3,
-  "currentNotificationId": 87
+  "currentNotificationId": 89
 }

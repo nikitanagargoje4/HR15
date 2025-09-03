@@ -114,7 +114,7 @@ export type UpdateAttendance = z.infer<typeof updateAttendanceSchema>;
 export type Attendance = typeof attendanceRecords.$inferSelect;
 
 // Leave types enum
-export const leaveTypeEnum = pgEnum('leave_type', ['annual', 'sick', 'personal', 'unpaid', 'other']);
+export const leaveTypeEnum = pgEnum('leave_type', ['annual', 'sick', 'personal', 'halfday', 'unpaid', 'other']);
 
 // Leave request status enum
 export const leaveStatusEnum = pgEnum('leave_status', ['pending', 'approved', 'rejected']);
