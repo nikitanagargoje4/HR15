@@ -1,3 +1,4 @@
+import React from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -46,9 +47,17 @@ export function LeaveForm({ leaveRequest, onSuccess }: LeaveFormProps) {
     }),
     reason: z.string().min(1, "Reason is required"),
   }).refine((data) => {
+    if (data.type === 'halfday') {
+      return data.endDate.getTime() === data.startDate.getTime();
+    }
     return data.endDate >= data.startDate;
   }, {
-    message: "End date cannot be before start date",
+    message: (data) => {
+      if (data.type === 'halfday') {
+        return "For half day leave, start date and end date must be the same";
+      }
+      return "End date cannot be before start date";
+    },
     path: ["endDate"],
   });
   
@@ -65,12 +74,23 @@ export function LeaveForm({ leaveRequest, onSuccess }: LeaveFormProps) {
     },
   });
   
-  // Calculate number of business days (excluding weekends)
+  // Watch for form values
+  const leaveType = form.watch("type");
   const startDate = form.watch("startDate");
   const endDate = form.watch("endDate");
   
+  // Auto-set end date to match start date for half-day leave
+  React.useEffect(() => {
+    if (leaveType === 'halfday' && startDate) {
+      form.setValue('endDate', startDate);
+    }
+  }, [leaveType, startDate, form]);
+  
   const calculateBusinessDays = (start: Date, end: Date): number => {
     if (!start || !end || end < start) return 0;
+    
+    // For half-day leave, always return 0.5
+    if (leaveType === 'halfday') return 0.5;
     
     // Get all days in the range
     const allDays = eachDayOfInterval({ start, end });
@@ -237,10 +257,13 @@ export function LeaveForm({ leaveRequest, onSuccess }: LeaveFormProps) {
                       mode="single"
                       selected={field.value}
                       onSelect={field.onChange}
-                      disabled={(date) => 
-                        date < startDate || 
-                        date < new Date()
-                      }
+                      disabled={(date) => {
+                        if (leaveType === 'halfday') {
+                          // For half-day, only allow the same date as start date
+                          return date.getTime() !== startDate?.getTime();
+                        }
+                        return date < startDate || date < new Date();
+                      }}
                       initialFocus
                     />
                   </PopoverContent>
@@ -253,8 +276,12 @@ export function LeaveForm({ leaveRequest, onSuccess }: LeaveFormProps) {
         
         <div className="bg-slate-50 p-3 rounded-md border border-slate-200">
           <p className="text-sm text-slate-700">
-            Duration: <span className="font-medium">{numDays} working day{numDays !== 1 ? 's' : ''}</span>
-            <span className="text-xs text-slate-500 block mt-1">(Weekends excluded)</span>
+            Duration: <span className="font-medium">
+              {leaveType === 'halfday' ? 'Half day' : `${numDays} working day${numDays !== 1 ? 's' : ''}`}
+            </span>
+            <span className="text-xs text-slate-500 block mt-1">
+              {leaveType === 'halfday' ? '(Single half-day leave)' : '(Weekends excluded)'}
+            </span>
           </p>
         </div>
         

@@ -1508,6 +1508,17 @@
       "id": 88,
       "createdAt": "2025-09-03T08:51:16.558Z",
       "relatedUserId": null
+    },
+    {
+      "userId": 1,
+      "type": "login",
+      "title": "Successful Login",
+      "message": "You have successfully logged in at 9/3/2025",
+      "isRead": false,
+      "id": 89,
+      "createdAt": "2025-09-03T08:59:11.487Z",
+      "relatedUserId": null,
+      "relatedLeaveId": null
     }
   ],
   "currentUserId": 17,
@@ -1515,5 +1526,5 @@
   "currentAttendanceId": 16,
   "currentLeaveRequestId": 20,
   "currentHolidayId": 3,
-  "currentNotificationId": 89
+  "currentNotificationId": 90
 }
