@@ -389,6 +389,15 @@ export class FileStorage implements IStorage {
     return updatedLeaveRequest;
   }
 
+  async deleteLeaveRequest(id: number): Promise<boolean> {
+    const index = this.data.leaveRequests.findIndex(l => l.id === id);
+    if (index === -1) return false;
+    
+    this.data.leaveRequests.splice(index, 1);
+    await this.saveData();
+    return true;
+  }
+
   // Holiday methods
   async getHoliday(id: number): Promise<Holiday | undefined> {
     return this.data.holidayRecords.find(h => h.id === id);

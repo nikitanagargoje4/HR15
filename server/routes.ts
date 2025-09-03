@@ -529,6 +529,60 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  app.delete("/api/leave-requests/:id", async (req, res, next) => {
+    try {
+      const id = parseInt(req.params.id);
+      
+      // Check if user is authenticated
+      if (!req.isAuthenticated()) {
+        return res.status(401).json({ message: "Unauthorized" });
+      }
+      
+      // Get the leave request first to check ownership
+      const leaveRequest = await storage.getLeaveRequest(id);
+      
+      if (!leaveRequest) {
+        return res.status(404).json({ message: "Leave request not found" });
+      }
+      
+      // Users can only cancel their own requests, or admins/HR can cancel any
+      if (leaveRequest.userId !== req.user.id && 
+          req.user.role !== 'admin' && 
+          req.user.role !== 'hr') {
+        return res.status(403).json({ message: "You can only cancel your own leave requests" });
+      }
+      
+      // Only allow cancellation of pending requests
+      if (leaveRequest.status !== 'pending') {
+        return res.status(400).json({ message: "Only pending leave requests can be canceled" });
+      }
+      
+      const deleted = await storage.deleteLeaveRequest(id);
+      
+      if (!deleted) {
+        return res.status(404).json({ message: "Leave request not found" });
+      }
+      
+      // Create notification for canceled leave request
+      try {
+        await storage.createNotification({
+          userId: leaveRequest.userId,
+          type: 'leave_request',
+          title: 'Leave Request Canceled',
+          message: `Your leave request from ${new Date(leaveRequest.startDate).toLocaleDateString()} to ${new Date(leaveRequest.endDate).toLocaleDateString()} has been canceled.`,
+          isRead: false,
+          relatedLeaveId: leaveRequest.id
+        });
+      } catch (notificationError) {
+        console.error('Failed to create leave cancellation notification:', notificationError);
+      }
+      
+      res.status(204).send();
+    } catch (error) {
+      next(error);
+    }
+  });
+
   // Holiday routes
   app.get("/api/holidays", async (req, res, next) => {
     try {

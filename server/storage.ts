@@ -39,6 +39,7 @@ export interface IStorage {
   getPendingLeaveRequests(): Promise<LeaveRequest[]>;
   createLeaveRequest(leaveRequest: InsertLeaveRequest): Promise<LeaveRequest>;
   updateLeaveRequest(id: number, leaveRequest: Partial<LeaveRequest>): Promise<LeaveRequest | undefined>;
+  deleteLeaveRequest(id: number): Promise<boolean>;
   
   // Holiday methods
   getHoliday(id: number): Promise<Holiday | undefined>;
@@ -369,6 +370,10 @@ export class MemStorage implements IStorage {
     const updatedLeaveRequest = { ...leaveRequest, ...leaveRequestData };
     this.leaveRequests.set(id, updatedLeaveRequest);
     return updatedLeaveRequest;
+  }
+
+  async deleteLeaveRequest(id: number): Promise<boolean> {
+    return this.leaveRequests.delete(id);
   }
 
   // Holiday methods
